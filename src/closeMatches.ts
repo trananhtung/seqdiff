@@ -25,7 +25,8 @@ export function getCloseMatches(
 
   for (const p of possibilities) {
     const pChars = [...p];
-    sm.setSequences(wordChars, pChars);
+    // Candidate first, word second, as difflib does: ratio() is not symmetric.
+    sm.setSequences(pChars, wordChars);
     // Skip quickly if upper bound is too low
     if (sm.realQuickRatio() < cutoff) continue;
     if (sm.quickRatio() < cutoff) continue;

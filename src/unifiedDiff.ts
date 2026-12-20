@@ -67,6 +67,9 @@ export function unifiedDiff(
 function rangeStr(start: number, end: number): string {
   const length = end - start;
   if (length === 1) return String(start + 1);
+  // An empty range names the line before it (0 at the top of the file), as in
+  // difflib and the unified format: `@@ -1,0 +2 @@` inserts after line 1.
+  if (length === 0) return `${start},0`;
   return `${start + 1},${length}`;
 }
 
