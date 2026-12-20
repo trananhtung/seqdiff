@@ -1,6 +1,6 @@
 {
   "name": "seqdiff",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript-first sequence matching and diff: SequenceMatcher (getMatchingBlocks, getOpcodes, ratio), getCloseMatches, unifiedDiff. Port of Python's difflib. Zero dependencies.",
   "type": "module",
   "exports": {
@@ -13,7 +13,9 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
@@ -21,10 +23,22 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
-    "difflib", "sequence-matcher", "diff", "fuzzy-match", "get-close-matches",
-    "unified-diff", "edit-distance", "similarity", "ratcliff-obershelp",
-    "string-similarity", "did-you-mean", "spell-check", "sequence", "matching",
-    "typescript", "zero-dependency"
+    "difflib",
+    "sequence-matcher",
+    "diff",
+    "fuzzy-match",
+    "get-close-matches",
+    "unified-diff",
+    "edit-distance",
+    "similarity",
+    "ratcliff-obershelp",
+    "string-similarity",
+    "did-you-mean",
+    "spell-check",
+    "sequence",
+    "matching",
+    "typescript",
+    "zero-dependency"
   ],
   "author": "trananhtung",
   "license": "MIT",

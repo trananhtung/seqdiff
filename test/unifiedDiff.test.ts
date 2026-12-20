@@ -132,3 +132,33 @@ describe("diffLines()", () => {
     expect(aAll.sort()).toEqual([...a].sort());
   });
 });
+
+// Regression (#6): an empty range names the line before it, as in difflib and
+// the unified diff format. Expected values are Python 3 difflib.unified_diff output.
+describe("unifiedDiff() hunk headers for empty ranges", () => {
+  const opts = { fromFile: "f", toFile: "f" };
+
+  it("uses line 0 when adding to an empty file", () => {
+    expect(unifiedDiff([], ["a\n", "b\n"], opts)).toEqual([
+      "--- f\n", "+++ f\n", "@@ -0,0 +1,2 @@\n", "+a\n", "+b\n",
+    ]);
+  });
+
+  it("uses line 0 when deleting everything", () => {
+    expect(unifiedDiff(["a\n", "b\n"], [], opts)).toEqual([
+      "--- f\n", "+++ f\n", "@@ -1,2 +0,0 @@\n", "-a\n", "-b\n",
+    ]);
+  });
+
+  it("points an insertion without context at the preceding line", () => {
+    expect(unifiedDiff(["a\n", "b\n"], ["a\n", "X\n", "b\n"], { ...opts, context: 0 })).toEqual([
+      "--- f\n", "+++ f\n", "@@ -1,0 +2 @@\n", "+X\n",
+    ]);
+  });
+
+  it("points a deletion without context at the preceding line", () => {
+    expect(unifiedDiff(["a\n", "X\n", "b\n"], ["a\n", "b\n"], { ...opts, context: 0 })).toEqual([
+      "--- f\n", "+++ f\n", "@@ -2 +1,0 @@\n", "-X\n",
+    ]);
+  });
+});

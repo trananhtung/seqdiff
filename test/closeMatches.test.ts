@@ -131,3 +131,17 @@ describe("bestMatch()", () => {
     expect(result).toBe("hello");
   });
 });
+
+// Regression (#6): difflib compares (candidate, word), and ratio() depends on
+// the order. Expected values are Python 3 difflib.get_close_matches output.
+describe("getCloseMatches() argument order", () => {
+  it("matches difflib where the ratio is asymmetric", () => {
+    expect(getCloseMatches("internationalization", ["authorization"])).toEqual(["authorization"]);
+  });
+
+  it("scores the candidate against the word, not the reverse", () => {
+    // ratio("authorization", "internationalization") is 0.606, the reverse is 0.545
+    expect(stringSimilarity("authorization", "internationalization")).toBeGreaterThanOrEqual(0.6);
+    expect(stringSimilarity("internationalization", "authorization")).toBeLessThan(0.6);
+  });
+});
